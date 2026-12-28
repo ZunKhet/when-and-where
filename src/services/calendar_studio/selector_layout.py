@@ -17,14 +17,15 @@ class SelectorLayout(ft.Row):
                          self.month_dropdown, self.theme_dropdown]
 
 
+
+
 class SelectorLayoutController:
     def __init__(self, selector_layout: SelectorLayout) -> None:
         self.layout = selector_layout
         self.today = date.today()
         self.add_year_dropdown_options()
         self.add_month_dropdown_options()
-        self.layout.theme_dropdown.options = [ft.DropdownOption(
-            key=t.value, text=t.label) for t in CalendarTheme]
+        self.layout.theme_dropdown.options = [ft.DropdownOption(key=t.value, text=t.label) for t in CalendarTheme]
         self.layout.theme_dropdown.value = CalendarTheme.BOTANICAL.value
 
     def add_year_dropdown_options(self):

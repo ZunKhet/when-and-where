@@ -17,6 +17,7 @@ class DateInfo:
     is_special_day: bool = False
     description: str | None = None
     is_valid_date: bool = False
+    palette_month: int | None = None
 
 
 class CalendarEngine:
@@ -50,12 +51,12 @@ class CalendarEngine:
 CALENDAR_ENGINE = CalendarEngine()
 
 
-def make_date_info(year, month, day, birthday=None):
+def make_date_info(year, month, day, birthday=None, palette_month=None):
     from datetime import date
-    return DateInfo(year=year, month=month, day=day,
-                    week_day=date(year, month, day).weekday() if day else 0,
-                    is_valid_date=day != 0,
-                    is_birthday=bool(day and birthday and (month, day) == (birthday.month, birthday.day)))
+    return DateInfo(year=year, month=month, day=day, palette_month=palette_month,
+        week_day=date(year, month, day).weekday() if day else 0,
+        is_valid_date=day != 0,
+        is_birthday=bool(day and birthday and (month, day) == (birthday.month, birthday.day)))
 
 
 def picker_calendar_date(value, timezone_offset_minutes=None):
@@ -70,7 +71,6 @@ def picker_calendar_date(value, timezone_offset_minutes=None):
     if not (value.hour or value.minute or value.second or value.microsecond):
         return value.date()
     if timezone_offset_minutes is not None:
-        utc = value.astimezone(timezone.utc) if value.tzinfo else value.replace(
-            tzinfo=timezone.utc)
+        utc = value.astimezone(timezone.utc) if value.tzinfo else value.replace(tzinfo=timezone.utc)
         return (utc + timedelta(minutes=timezone_offset_minutes)).date()
     return (value + timedelta(hours=12)).date()

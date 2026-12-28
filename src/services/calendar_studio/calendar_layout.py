@@ -35,11 +35,11 @@ class DateLayout(ft.Container):
 
 @ft.control
 class AllDatesLayout(ft.Column):
-    def update_weeks(self, year, month, theme=CalendarTheme.BOTANICAL, birthday=None):
+    def update_weeks(self, year, month, theme=CalendarTheme.BOTANICAL, birthday=None, palette_month=None):
         self.spacing = GAP
         self.controls = [ft.Row(spacing=GAP, controls=[
             DateLayout(date_info=make_date_info(
-                year, month, day, birthday), theme=theme)
+                year, month, day, birthday, palette_month), theme=theme)
             for day in week]) for week in CALENDAR_ENGINE.get_month(year, month)]
 
     def set_theme(self, theme):
@@ -61,6 +61,6 @@ class CalendarLayout(ft.Container):
                                  controls=[ft.Container(width=GRID_WIDTH, content=ft.Row(
                                      scroll=ft.ScrollMode.AUTO, controls=[grid]))])
 
-    def update_header(self, year, month, theme):
+    def update_header(self, year, month, theme, palette_month=None):
         self.header.src = header_png(
-            year, month, theme, GRID_WIDTH, CELL_SIZE, GAP)
+            year, month, theme, GRID_WIDTH, CELL_SIZE, GAP, palette_month=palette_month)

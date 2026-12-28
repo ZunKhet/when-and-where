@@ -1,36 +1,34 @@
 [project]
 name = "when-and-where"
 version = "0.1.0"
-description = ""
+description = "Artistic, customizable calendars with six themes and PNG exports."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12,<3.15"
 authors = [
-    { name = "Flet developer", email = "you@example.com" }
+    { name = "Zun Khet Wai" }
 ]
 dependencies = [
-    "flet>=1.2.1"
+    "flet==1.2.1",
+    "Pillow>=10.1,<13"
 ]
 
 [dependency-groups]
 dev = [
-    "flet-cli>=1.2.1",
-    "flet-desktop>=1.2.1",
-    "flet-web>=1.2.1",
-    # Integration testing with `flet test` / pytest. The `test` extra brings in
-    # pytest, pytest-asyncio and the screenshot-comparison dependencies.
-    "flet[test]>=1.2.1",
+    "flet-cli==1.2.1",
+    "flet-desktop==1.2.1",
+    "flet-web==1.2.1",
+    "pytest>=8,<10",
 ]
 
 [tool.pytest.ini_options]
-asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.flet]
-org = "com.mycompany"
-product = "when-and-where"
-company = "Flet"
-copyright = "Copyright (C) 2023-2026 by Flet"
+org = "io.github.zunkhet"
+product = "When & Where"
+company = "Zun Khet Wai"
+copyright = "Copyright (C) 2026 Zun Khet Wai"
 
 # src/assets/icon.png is the icon for every platform. Keep it transparent and
 # filling the whole canvas: web, Windows and Linux show it as-is, and Flet
@@ -41,3 +39,9 @@ copyright = "Copyright (C) 2023-2026 by Flet"
 
 [tool.flet.app]
 path = "src"
+
+[tool.flet.web]
+route_url_strategy = "hash"
+
+[tool.uv]
+package = false

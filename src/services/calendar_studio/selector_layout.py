@@ -1,6 +1,7 @@
 from datetime import date
 from utils.time_util import MONTH_NAME_MAP
 import flet as ft
+from .themes import CalendarTheme
 
 START_YEAR = 1900
 
@@ -15,13 +16,6 @@ class SelectorLayout(ft.Row):
         self.controls = [self.year_dropdown,
                          self.month_dropdown, self.theme_dropdown]
 
-        self.on_size_change = self.handle_on_size_change
-
-    def handle_on_size_change(self, e: ft.LayoutSizeChangeEvent):
-        self.year_dropdown.height = e.height
-        self.month_dropdown.height = e.height
-        self.theme_dropdown.height = e.height
-
 
 class SelectorLayoutController:
     def __init__(self, selector_layout: SelectorLayout) -> None:
@@ -29,6 +23,9 @@ class SelectorLayoutController:
         self.today = date.today()
         self.add_year_dropdown_options()
         self.add_month_dropdown_options()
+        self.layout.theme_dropdown.options = [ft.DropdownOption(
+            key=t.value, text=t.label) for t in CalendarTheme]
+        self.layout.theme_dropdown.value = CalendarTheme.BOTANICAL.value
 
     def add_year_dropdown_options(self):
         self.layout.year_dropdown.options = [
@@ -46,5 +43,5 @@ class SelectorLayoutController:
 
     def add_month_dropdown_options(self):
         self.layout.month_dropdown.options = [ft.DropdownOption(
-            key=MONTH_NAME_MAP[idx], text=MONTH_NAME_MAP[idx]) for idx in range(1, 13)]
-        self.layout.month_dropdown.value = MONTH_NAME_MAP[self.today.month]
+            key=str(idx), text=MONTH_NAME_MAP[idx]) for idx in range(1, 13)]
+        self.layout.month_dropdown.value = str(self.today.month)

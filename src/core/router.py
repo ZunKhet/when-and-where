@@ -27,11 +27,17 @@ class Router:
 
             view_class = self.routes[route]
 
-            self.page.views.append(
-                view_class()
-            )
+            view = view_class()
+            view.layout_control.resize(self.page.width)
+            self.page.views.append(view)
 
         self.page.update()
+
+    def handle_resize(self, e):
+        if self.page.views and isinstance(self.page.views[-1], CalendarStudioView):
+            view = self.page.views[-1]
+            view.layout_control.resize(self.page.width)
+            self.page.update()
 
     async def handle_view_pop(self, e):
 

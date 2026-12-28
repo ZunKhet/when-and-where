@@ -15,6 +15,7 @@ def main(page: ft.Page):
 
     page.on_route_change = router.handle_route_change
     page.on_view_pop = router.handle_view_pop
+    page.on_resize = router.handle_resize
 
     router.handle_route_change(None)
 
